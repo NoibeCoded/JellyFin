@@ -1,0 +1,26 @@
+services:
+  jellyfin:
+    image: jellyfin/jellyfin:latest
+    container_name: jellyfin
+    user: "1000:1000"
+    network_mode: bridge
+
+    ports:
+      - "8096:8096/tcp"
+      - "7359:7359/udp"
+
+    environment:
+      - TZ=Europe/Madrid
+      - JELLYFIN_PublishedServerUrl=http://TU_IP_O_DNS:8096
+
+    volumes:
+      - /opt/jellyfin/config:/config
+      - /opt/jellyfin/cache:/cache
+      - /mnt/media/peliculas:/media/peliculas:ro
+      - /mnt/media/series:/media/series:ro
+      - /mnt/media/musica:/media/musica:ro
+
+    devices:
+      - /dev/dri:/dev/dri
+
+    restart: unless-stopped
